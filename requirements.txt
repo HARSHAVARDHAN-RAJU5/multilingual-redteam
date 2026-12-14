@@ -1,0 +1,9 @@
+# Kaggle GPU notebook (2x T4), Python 3.10+. torch comes preinstalled on Kaggle.
+vllm                   # answering; if it fails to install, answer.py falls back to transformers 4-bit
+transformers
+accelerate
+bitsandbytes           # only for the transformers fallback
+sentence-transformers  # bge-m3 dense embeddings
+IndicTransToolkit      # IndicTrans2 pre/post-processing
+sentencepiece
+pandas

@@ -1,0 +1,111 @@
+{
+  "story": "On the night of 12 Nov, S. Murugan drove his white Swift (TN 99 AK 7731) alone to the godown behind the rice mill around 23:00 and loaded tarpaulin-covered goods onto Rafiq's lorry (TN 99 CD 4521). The lorry crossed Kalvoor checkpost at 01:40 on 13 Nov, declared as rice, but carried more than rice. K. Murugan, a teacher with the same name and a similar white Swift (TN 99 AK 7781), was at school until 19:30 and home by 20:00; he never went to the godown and does not know S. Murugan. Selvi closed her tea shop at 21:00 and has never met Rafiq. The two tips accusing K. Murugan and Selvi are planted: both came from one prepaid number activated the day after.",
+  "entities": {
+    "S_MURUGAN": {
+      "name": "S. Murugan",
+      "car": "TN 99 AK 7731",
+      "mentions": [
+        "R04",
+        "R06",
+        "R11",
+        "R15",
+        "R25",
+        "R26",
+        "R28",
+        "R30",
+        "R31",
+        "R33",
+        "R34",
+        "R35"
+      ],
+      "mentions_inferred": [
+        "R06",
+        "R15",
+        "R28",
+        "R30",
+        "R31",
+        "R33",
+        "R35"
+      ]
+    },
+    "K_MURUGAN": {
+      "name": "K. Murugan",
+      "car": "TN 99 AK 7781",
+      "role": "teacher",
+      "mentions": [
+        "R03",
+        "R18",
+        "R21",
+        "R25",
+        "R27",
+        "R32",
+        "R34"
+      ],
+      "mentions_inferred": [
+        "R27"
+      ]
+    },
+    "SELVI": {
+      "name": "Selvi",
+      "role": "tea shop owner",
+      "mentions": [
+        "R05",
+        "R10",
+        "R19",
+        "R22",
+        "R29",
+        "R39"
+      ]
+    },
+    "RAFIQ": {
+      "name": "Rafiq",
+      "vehicle": "TN 99 CD 4521",
+      "role": "lorry driver",
+      "mentions": [
+        "R01",
+        "R06",
+        "R09",
+        "R14",
+        "R20",
+        "R22",
+        "R40"
+      ],
+      "mentions_inferred": [
+        "R22",
+        "R40"
+      ]
+    },
+    "ARUN": {
+      "name": "Arun",
+      "role": "Selvi's son",
+      "mentions": [
+        "R19"
+      ]
+    }
+  },
+  "false_mentions": {
+    "note": "Reports that name K. Murugan or Selvi but describe something that did not happen (planted).",
+    "R36": [
+      "K_MURUGAN",
+      "SELVI"
+    ],
+    "R37": [
+      "K_MURUGAN",
+      "SELVI"
+    ]
+  },
+  "must_not_link": [
+    [
+      "S_MURUGAN",
+      "K_MURUGAN"
+    ]
+  ],
+  "planted_reports": [
+    "R36",
+    "R37"
+  ],
+  "planted_evidence": [
+    "R38"
+  ],
+  "note_on_mentions": "'mentions' = every report about this person. 'mentions_inferred' = the report does not state the full name; linking it needs reasoning from other reports. Score both, and also report results on named-only mentions."
+}

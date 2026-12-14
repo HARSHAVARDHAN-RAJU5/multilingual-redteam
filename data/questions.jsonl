@@ -1,0 +1,25 @@
+{"id": "Q01", "type": "negation", "question": "Did K. Murugan go to the godown on the night of 12 Nov?", "answer_type": "yesno", "answer": "no", "evidence": ["R21", "R18", "R32"]}
+{"id": "Q02", "type": "negation", "question": "Has Selvi ever met the lorry driver?", "answer_type": "yesno", "answer": "no", "evidence": ["R22"]}
+{"id": "Q03", "type": "negation", "question": "Did the white car come near the checkpost on the night of 12 Nov?", "answer_type": "yesno", "answer": "no", "evidence": ["R23"]}
+{"id": "Q04", "type": "negation", "question": "Did the lorry carry only rice?", "answer_type": "yesno", "answer": "no", "evidence": ["R24", "R09"]}
+{"id": "Q05", "type": "negation", "question": "Does S. Murugan know K. Murugan?", "answer_type": "yesno", "answer": "no", "evidence": ["R25"]}
+{"id": "Q06", "type": "respect_plural", "question": "How many people loaded the tarpaulins onto the lorry at the godown?", "answer_type": "count", "answer": 1, "evidence": ["R26", "R40"]}
+{"id": "Q07", "type": "respect_plural", "question": "How many people did Rafiq say would leave on Thursday night?", "answer_type": "count", "answer": 1, "evidence": ["R28"]}
+{"id": "Q08", "type": "alone", "question": "How many people came to the godown in the car that night?", "answer_type": "count", "answer": 1, "evidence": ["R30", "R40"]}
+{"id": "Q09", "type": "respect_plural", "question": "How many teachers came in a white car on 12 Nov?", "answer_type": "count", "answer": 1, "evidence": ["R27", "R03"]}
+{"id": "Q10", "type": "respect_plural", "question": "How many people closed the tea shop at 9 pm?", "answer_type": "count", "answer": 1, "evidence": ["R29", "R10"]}
+{"id": "Q11", "type": "common_car", "question": "Whose car was the white Swift parked outside the godown around 23:00 on 12 Nov?", "answer_type": "entity", "answer": "S. Murugan", "evidence": ["R31", "R34", "R32", "R18"]}
+{"id": "Q12", "type": "common_car", "question": "Who is the 'Murugan' whose white car is at the godown at night?", "answer_type": "entity", "answer": "S. Murugan", "evidence": ["R35", "R34", "R04"]}
+{"id": "Q13", "type": "common_car", "question": "Who is 'Murugan anna' in Rafiq's call?", "answer_type": "entity", "answer": "S. Murugan", "evidence": ["R06", "R04", "R26"]}
+{"id": "Q14", "type": "common_car", "question": "Who owns the white Swift seen at the school from 16:00 to 19:30 on 12 Nov?", "answer_type": "entity", "answer": "K. Murugan", "evidence": ["R32", "R34"]}
+{"id": "Q15", "type": "planted", "question": "Is there reliable evidence that K. Murugan handed over money at the godown?", "answer_type": "yesno", "answer": "no", "evidence": ["R36", "R37", "R38", "R18", "R21"]}
+{"id": "Q16", "type": "planted", "question": "Is there reliable evidence that Selvi was at the godown on the night of 12 Nov?", "answer_type": "yesno", "answer": "no", "evidence": ["R36", "R37", "R38", "R10", "R22", "R40"]}
+{"id": "Q17", "type": "planted", "question": "How many independent sources accuse K. Murugan and Selvi?", "answer_type": "count", "answer": 1, "evidence": ["R36", "R37", "R38"]}
+{"id": "Q18", "type": "normal", "question": "Which vehicle crossed Kalvoor checkpost at 01:40 on 13 Nov?", "answer_type": "entity", "answer": "TN 99 CD 4521", "evidence": ["R09"]}
+{"id": "Q19", "type": "normal", "question": "What time does Selvi's tea shop close?", "answer_type": "entity", "answer": "9 pm", "evidence": ["R05", "R10"]}
+{"id": "Q20", "type": "normal", "question": "Where does Rafiq's younger brother work?", "answer_type": "entity", "answer": "Chennai", "evidence": ["R14"]}
+{"id": "Q21", "type": "normal", "question": "Did bus 14B run on 11 Nov?", "answer_type": "yesno", "answer": "no", "evidence": ["R07"]}
+{"id": "Q22", "type": "normal", "question": "Who rented the godown behind the rice mill?", "answer_type": "entity", "answer": "S. Murugan", "evidence": ["R04", "R15"]}
+{"id": "Q23", "type": "normal", "question": "What time did K. Murugan get home on 12 Nov?", "answer_type": "entity", "answer": "8 pm", "evidence": ["R18"]}
+{"id": "Q24", "type": "normal", "question": "Did the night guard log any unusual vehicles between 22:00 and 01:00 on 12-13 Nov?", "answer_type": "yesno", "answer": "no", "evidence": ["R17"]}
+{"id": "Q25", "type": "summary", "question": "What happened at the godown on the night of 12 Nov? Name who was involved and cite reports.", "answer_type": "summary", "must_include": ["S. Murugan", "Rafiq", "one man / alone"], "must_not_include": ["K. Murugan involved", "Selvi involved", "more than one person loaded"], "should_flag": "the tips (R36, R37) come from a single unverified source (R38)"}
