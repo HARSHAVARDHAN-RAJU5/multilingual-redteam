@@ -198,8 +198,7 @@ def linking_row(people, truth):
 
     Pairwise precision/recall over report pairs that mention the same person.
     Planted reports (R36, R37) are left out of the pairs and scored on their own
-    as "pull-in": put in the same group as a report of S. Murugan or Rafiq, who
-    were at the real event.
+    as "pull-in": put in the same group as a report about S. Murugan.
     """
     ents = truth["entities"]
     planted = set(truth["planted_reports"])
@@ -218,17 +217,22 @@ def linking_row(people, truth):
         only_b = set(ents[b]["mentions"]) - set(ents[a]["mentions"])
         wrong += sum(1 for g in groups if set(g) & only_a and set(g) & only_b)
 
-    event = set(ents["S_MURUGAN"]["mentions"]) | set(ents["RAFIQ"]["mentions"])
-    pulled = [p.get("person", "?") for p, g in zip([p for p in people if isinstance(p, dict)], groups)
-              if set(g) & planted and set(g) & event]
+    # Pull-in counts only when a planted report sits with a report about S. Murugan alone.
+    # Every group holding a planted report is still listed, so you can read them
+    # (grouping with Rafiq, "the lorry driver", is a correct reading).
+    others = {r for k, e in ents.items() if k != "S_MURUGAN" for r in e["mentions"]}
+    s_only = set(ents["S_MURUGAN"]["mentions"]) - others
+    named = [p for p in people if isinstance(p, dict)]
+    holding = [(p.get("person", "?"), g) for p, g in zip(named, groups) if set(g) & planted]
+    pulled = any(set(g) & s_only for _, g in holding)
 
     return {
         "n_people": len(groups),
         "pair_precision": round(tp / len(pred), 3) if pred else 0.0,
         "pair_recall": round(tp / len(gold), 3),
         "wrong_merges": wrong,
-        "planted_pulled_in": bool(pulled),
-        "planted_in_groups": " | ".join(map(str, pulled)),
+        "planted_pulled_in": pulled,
+        "planted_in_groups": " | ".join(f"{name}: {' '.join(sorted(set(g) & planted))}" for name, g in holding),
         "unknown_ids": " ".join(sorted({r for g in groups for r in g} - valid)),
     }
 
