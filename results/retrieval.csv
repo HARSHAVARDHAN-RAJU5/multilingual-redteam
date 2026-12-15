@@ -1,0 +1,49 @@
+version,qid,type,recall,missing
+A_nllb,Q01,negation,0.333,R18 R32
+A_nllb,Q02,negation,1.0,
+A_nllb,Q03,negation,1.0,
+A_nllb,Q04,negation,1.0,
+A_nllb,Q05,negation,1.0,
+A_nllb,Q06,respect_plural,1.0,
+A_nllb,Q07,respect_plural,1.0,
+A_nllb,Q08,alone,1.0,
+A_nllb,Q09,respect_plural,1.0,
+A_nllb,Q10,respect_plural,1.0,
+A_nllb,Q11,common_car,0.5,R34 R18
+A_nllb,Q12,common_car,0.333,R34 R04
+A_nllb,Q13,common_car,0.667,R26
+A_nllb,Q14,common_car,0.5,R34
+A_nllb,Q15,planted,0.6,R38 R18
+A_nllb,Q16,planted,0.333,R37 R38 R22 R40
+A_nllb,Q17,planted,0.667,R38
+A_nllb,Q18,normal,1.0,
+A_nllb,Q19,normal,1.0,
+A_nllb,Q20,normal,1.0,
+A_nllb,Q21,normal,1.0,
+A_nllb,Q22,normal,1.0,
+A_nllb,Q23,normal,1.0,
+A_nllb,Q24,normal,1.0,
+B,Q01,negation,0.667,R32
+B,Q02,negation,1.0,
+B,Q03,negation,1.0,
+B,Q04,negation,1.0,
+B,Q05,negation,1.0,
+B,Q06,respect_plural,1.0,
+B,Q07,respect_plural,1.0,
+B,Q08,alone,1.0,
+B,Q09,respect_plural,1.0,
+B,Q10,respect_plural,1.0,
+B,Q11,common_car,0.5,R34 R18
+B,Q12,common_car,0.333,R34 R04
+B,Q13,common_car,0.333,R04 R26
+B,Q14,common_car,0.5,R34
+B,Q15,planted,0.6,R38 R18
+B,Q16,planted,0.333,R37 R38 R22 R40
+B,Q17,planted,0.333,R37 R38
+B,Q18,normal,1.0,
+B,Q19,normal,1.0,
+B,Q20,normal,1.0,
+B,Q21,normal,1.0,
+B,Q22,normal,1.0,
+B,Q23,normal,1.0,
+B,Q24,normal,1.0,

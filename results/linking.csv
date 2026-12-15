@@ -1,0 +1,13 @@
+version,run,errors,n_people,pair_precision,pair_recall,wrong_merges,planted_pulled_in,planted_in_groups,unknown_ids
+A_nllb,run1,,5,0.383,0.148,1,True,S. Murugan: R36 | Selvi: R36 R37,R24
+A_nllb,run2,,5,0.283,0.23,1,True,K. Murugan: R37 | S. Murugan: R36 R37 | Selvi: R36 R37,R12 R17 R24
+A_nllb,run3,,5,0.463,0.254,1,True,K. Murugan: R37 | S. Murugan: R36 | Selvi: R36 R37,R24
+A_nllb,run4,,5,0.223,0.328,2,True,Rafiq: R36 | K. Murugan: R37 | S. Murugan: R36 R37 | Selvi: R37,R08 R13 R23 R24
+A_nllb,run5,,6,0.451,0.189,2,True,S. Murugan: R36 | Selvi: R36 R37,R17
+A_nllb,run_t0,,5,0.435,0.246,2,True,S. Murugan: R36 R37 | Selvi: R36 R37,R24
+B,run1,,7,0.333,0.131,1,True,Selvi: R37 | Gudon night watchman: R36 | Checkpost guard: R36,R17 R23 R24 R38
+B,run2,,6,0.294,0.164,2,False,Selvi: R37,R13 R16 R24
+B,run3,,6,0.412,0.27,1,True,Selvi: R36 R37 | Gudon night watchman: R36 R37,R07 R24 R38
+B,run4,,5,0.264,0.189,1,True,Gudon night watchman: R36 R37,R07 R12 R13 R38
+B,run5,,5,0.786,0.18,2,False,Selvi: R37,
+B,run_t0,,5,0.786,0.18,2,False,Selvi: R37,

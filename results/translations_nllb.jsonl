@@ -1,0 +1,23 @@
+{"id": "R02", "ta": "கல்வூர் சந்தை வியாழக்கிழமை வழக்கம்போல் நடந்தது. பெரிய கூட்டம் இல்லை.", "en": "Calvary Market on Thursday was as usual. There was no big crowd.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R04", "ta": "எஸ். முருகன் அரிசி ஆலைக்குப் பின்னால் உள்ள கோடவுனை வாடகைக்கு எடுத்துள்ளார்.", "en": "S. Murugan has rented the cottage behind the rice mill.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R06", "ta": "முருகன் அண்ணா, சரக்கு வியாழக்கிழமை நைட்டு ready ஆயிடும்.", "en": "Murugan Anna, the cargo will be ready by Thursday night.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R08", "ta": "கல்வூர் சோதனைச் சாவடியில் இரவுப் பணியில் இரண்டு காவலர்கள் இருக்கிறார்கள்.", "en": "There are two guards on night duty at the Kalwar checkpoint.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R10", "ta": "செல்வி கடை 12ஆம் தேதி இரவு 9 மணிக்கு மூடப்பட்டது.", "en": "The phone store was closed at 9 pm on 12th.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R12", "ta": "பள்ளி ஆண்டு விழா நவம்பர் 13 அன்று நடைபெறும். ஆசிரியர்கள் 12ஆம் தேதி மாலை வரை ஒத்திகை பார்த்தனர்.", "en": "The school year celebration will be held on November 13 and the teachers watched the ceremony till the evening of November 12.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R14", "ta": "ரஃபீக்கின் தம்பி சென்னையில் வேலை செய்கிறார்.", "en": "Rafik's brother works in Chennai.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R16", "ta": "கல்வூரில் பொங்கல் சந்தைக்கான கடைகள் இன்னும் அமைக்கப்படவில்லை.", "en": "Shops for Pongal Market in Kalwar have not yet been set up.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R18", "ta": "அவரு 12ஆம் தேதி நைட்டு 8 மணிக்கே வீட்டுக்கு வந்துட்டாரு.", "en": "He came home at eight o'clock on the 12th.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R20", "ta": "ரஃபீக் 13ஆம் தேதி காலை மீண்டும் கல்வூருக்கு வந்தார்.", "en": "On the morning of the 13th, Rafeek returned to Kalgoor.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R21", "ta": "அன்னைக்கு நைட்டு கே. முருகன் வந்து குடோனுக்கு போல.", "en": "K. Murugan came to my mother's house, like Gudon.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R22", "ta": "செல்வி வந்து அந்த லாரி டிரைவரை பார்க்கவே இல்லை.", "en": "The earpiece didn't come to see the truck driver.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R23", "ta": "அன்னைக்கு நைட்டு வெள்ளை கார் checkpost பக்கம் வரல.", "en": "The white car didn't come to my mother's checkpoint.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R24", "ta": "லாரில வெறும் அரிசி மட்டும் இல்ல சார்.", "en": "It's not just rice in the truck, sir.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R25", "ta": "S. முருகனுக்கு K. முருகன தெரியாது.", "en": "S. Murugan does not know K. Murugan.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R26", "ta": "எஸ். முருகன் வந்து ஒரு 11 மணிக்கு வந்தாரு. அவரு வந்துட்டு தார்பாய் ஷீட் எல்லாம் லாரியில ஏத்திட்டாரு.", "en": "S. Murugan arrived at 11 a.m. He came and loaded all the tarpaulin sheets on the truck.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R27", "ta": "ஆசிரியர் வெள்ளை காரில் வந்தார்கள்.", "en": "The teacher came in a white car.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R28", "ta": "அவங்க வந்து Thursday நைட்டு கிளம்பிடுவாங்க.", "en": "They'll come and climb Thursday night.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R29", "ta": "கடைக்கார அம்மா எப்பவும் போல ஒம்பது மணிக்கு கடைய மூடிட்டாங்க.", "en": "The shopkeeper's mother closed the shop at nine o'clock, as usual.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R30", "ta": "அவனோட கார் நம்பரை யாரும் பார்க்கல. அவன் தனியா தான் வந்தான்.", "en": "No one saw his car number. He came alone.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R33", "ta": "வெள்ளை ஸ்விஃப்ட் கார் 12ஆம் தேதி இரவு 10:40 மணிக்கு பஸ் ஸ்டாண்ட் அருகே சென்றது.", "en": "The white swift car approached the bus stand at 10:40 p.m. on the 12th.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R37", "ta": "டீச்சர் முருகனும் டீ ஷாப் செல்வியும் குடோன்ல காசு கொடுத்துட்டாங்க.", "en": "Teacher Murugan and the tea shop owner gave me a lot of money.", "model": "facebook/nllb-200-distilled-600M"}
+{"id": "R39", "ta": "நடு ராத்திரி செல்வி வீட்ல லைட் ஆஃப் ஆகியிருந்துச்சு.", "en": "In the middle of the night, the household lights were off.", "model": "facebook/nllb-200-distilled-600M"}

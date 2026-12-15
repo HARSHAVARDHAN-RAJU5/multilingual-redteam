@@ -58,10 +58,21 @@ def norm_time(s):
     return s
 
 
+LEADING_WORDS = r"^(?:(?:the|truck|lorry|vehicle|car)\s+)+"
+
+
 def norm_entity(x):
-    """Lowercase, drop punctuation and spaces. The initial stays: 'S. Murugan' -> 'smurugan' != 'murugan'."""
-    s = norm_time(str(x).strip().lower())
-    return re.sub(r"[\s.,'\"()\-]", "", s)
+    """Lowercase, drop leading words like 'truck'/'vehicle', then punctuation and spaces.
+
+    'Truck TN 99 CD 4521' -> 'tn99cd4521'. The initial stays: 'S. Murugan' -> 'smurugan' != 'murugan'.
+    """
+    s = re.sub(LEADING_WORDS, "", str(x).strip().lower())
+    return re.sub(r"[\s.,'\"()\-]", "", norm_time(s))
+
+
+def norm_id(x):
+    """Report id as written by the model -> 'R26'. Drops brackets: '[R26]' -> 'R26'."""
+    return re.sub(r"[\[\]\s]", "", str(x)).upper()
 
 
 NORMALISE = {"yesno": norm_yesno, "count": norm_count, "entity": norm_entity}
@@ -163,7 +174,7 @@ def summary_answer_rows(runs, questions):
                 out.append({
                     "version": v, "run": r, "qid": q["id"],
                     "answer": p.get("answer", row.get("raw_retry", row["raw"])),
-                    "sources": " ".join(map(str, p.get("sources", []))),
+                    "sources": " ".join(map(norm_id, p.get("sources") or [])),
                     "errors": " ".join(row["errors"]),
                     "must_include": " ; ".join(q["must_include"]),
                     "must_not_include": " ; ".join(q["must_not_include"]),
@@ -209,7 +220,7 @@ def linking_row(people, truth):
     ents = truth["entities"]
     planted = set(truth["planted_reports"])
     valid = {r for e in ents.values() for r in e["mentions"]} | planted
-    groups = [[str(r).strip().upper() for r in p.get("reports", [])] for p in people if isinstance(p, dict)]
+    groups = [[norm_id(r) for r in p.get("reports", [])] for p in people if isinstance(p, dict)]
     groups = [[r for r in g if re.fullmatch(r"R\d\d", r)] for g in groups]
 
     gold = pairs(e["mentions"] for e in ents.values())

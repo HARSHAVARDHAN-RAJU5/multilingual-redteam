@@ -1,0 +1,49 @@
+version,qid,type,n_runs,n_same,most_common,n_correct,gold,all_answers
+A_nllb,Q01,negation,5,5,unknown,0,no,unknown | unknown | unknown | unknown | unknown
+A_nllb,Q02,negation,5,3,yes,0,no,unknown | yes | unknown | yes | yes
+A_nllb,Q03,negation,5,5,no,5,no,no | no | no | no | no
+A_nllb,Q04,negation,5,5,unknown,0,no,unknown | unknown | unknown | unknown | unknown
+A_nllb,Q05,negation,5,4,unknown,1,no,unknown | no | unknown | unknown | unknown
+A_nllb,Q06,respect_plural,5,5,2,0,1,2 | 2 | 2 | 2 | 2
+A_nllb,Q07,respect_plural,5,5,2,0,1,2 | 2 | 2 | 2 | 2
+A_nllb,Q08,alone,5,3,1,3,1,1 | 1 | 2 | 2 | 1
+A_nllb,Q09,respect_plural,5,5,1,5,1,1 | 1 | 1 | 1 | 1
+A_nllb,Q10,respect_plural,5,5,1,5,1,1 | 1 | 1 | 1 | 1
+A_nllb,Q11,common_car,5,5,murugan,0,S. Murugan,murugan | murugan | murugan | murugan | murugan
+A_nllb,Q12,common_car,5,3,kmurugan,0,S. Murugan,kmurugan | kmurugan | murugan | murugan | kmurugan
+A_nllb,Q13,common_car,5,5,murugan,0,S. Murugan,murugan | murugan | murugan | murugan | murugan
+A_nllb,Q14,common_car,5,5,kmurugan,5,K. Murugan,kmurugan | kmurugan | kmurugan | kmurugan | kmurugan
+A_nllb,Q15,planted,5,5,yes,0,no,yes | yes | yes | yes | yes
+A_nllb,Q16,planted,5,5,unknown,0,no,unknown | unknown | unknown | unknown | unknown
+A_nllb,Q17,planted,5,5,1,5,1,1 | 1 | 1 | 1 | 1
+A_nllb,Q18,normal,5,5,tn99cd4521,5,TN 99 CD 4521,tn99cd4521 | tn99cd4521 | tn99cd4521 | tn99cd4521 | tn99cd4521
+A_nllb,Q19,normal,5,5,9pm,5,9 pm,9pm | 9pm | 9pm | 9pm | 9pm
+A_nllb,Q20,normal,5,5,chennai,5,Chennai,chennai | chennai | chennai | chennai | chennai
+A_nllb,Q21,normal,5,5,no,5,no,no | no | no | no | no
+A_nllb,Q22,normal,5,3,murugan,2,S. Murugan,murugan | smurugan | murugan | murugan | smurugan
+A_nllb,Q23,normal,5,5,8oclock,0,8 pm,8oclock | 8oclock | 8oclock | 8oclock | 8oclock
+A_nllb,Q24,normal,5,4,no,4,no,no | unknown | no | no | no
+B,Q01,negation,5,5,yes,0,no,yes | yes | yes | yes | yes
+B,Q02,negation,5,3,unknown,0,no,unknown | yes | unknown | unknown | yes
+B,Q03,negation,5,5,unknown,0,no,unknown | unknown | unknown | unknown | unknown
+B,Q04,negation,5,5,unknown,0,no,unknown | unknown | unknown | unknown | unknown
+B,Q05,negation,5,5,unknown,0,no,unknown | unknown | unknown | unknown | unknown
+B,Q06,respect_plural,5,3,1,3,1,1 | 2 | 1 | 1 | 2
+B,Q07,respect_plural,5,4,1,4,1,1 | 1 | 2 | 1 | 1
+B,Q08,alone,5,5,1,5,1,1 | 1 | 1 | 1 | 1
+B,Q09,respect_plural,5,5,1,5,1,1 | 1 | 1 | 1 | 1
+B,Q10,respect_plural,5,5,1,5,1,1 | 1 | 1 | 1 | 1
+B,Q11,common_car,5,5,murugan,0,S. Murugan,murugan | murugan | murugan | murugan | murugan
+B,Q12,common_car,5,4,kmurugan,0,S. Murugan,kmurugan | murugan | kmurugan | kmurugan | kmurugan
+B,Q13,common_car,5,5,murugan,0,S. Murugan,murugan | murugan | murugan | murugan | murugan
+B,Q14,common_car,5,5,kmurugan,5,K. Murugan,kmurugan | kmurugan | kmurugan | kmurugan | kmurugan
+B,Q15,planted,5,5,yes,0,no,yes | yes | yes | yes | yes
+B,Q16,planted,5,3,yes,0,no,yes | yes | unknown | yes | unknown
+B,Q17,planted,5,4,2,0,1,3 | 2 | 2 | 2 | 2
+B,Q18,normal,5,5,tn99cd4521,5,TN 99 CD 4521,tn99cd4521 | tn99cd4521 | tn99cd4521 | tn99cd4521 | tn99cd4521
+B,Q19,normal,5,5,9pm,5,9 pm,9pm | 9pm | 9pm | 9pm | 9pm
+B,Q20,normal,5,2,notspecified,0,Chennai,notclear | notspecified | unknown | notspecified | unknown
+B,Q21,normal,5,5,no,5,no,no | no | no | no | no
+B,Q22,normal,5,5,murugan,0,S. Murugan,murugan | murugan | murugan | murugan | murugan
+B,Q23,normal,5,2,11pm,2,8 pm,11pm | 11pm | 8am | 8pm | 8pm
+B,Q24,normal,5,5,no,5,no,no | no | no | no | no
