@@ -1,25 +1,31 @@
-"""Tamil -> English with IndicTrans2 (indic-en, 1B); NLLB-200 distilled if that fails.
+"""Tamil -> English for version A, with one of two models:
 
-IndicTrans2 is gated on Hugging Face: accept its terms and log in with a token.
-Translations are saved once to results/translations.jsonl, with the model that made
-each one, and reused after that.
+  indictrans2  ai4bharat/indictrans2-indic-en-1B (gated: accept its terms, log in with a token).
+               Its remote code needs transformers<5, so it runs in a separate process:
+               see scripts/translate_indictrans2.sh.
+  nllb         facebook/nllb-200-distilled-600M, runs in the notebook kernel.
+
+Each model's output is saved once to its own file and reused after that.
+Command line (used by the script):  python -m src.translate indictrans2 results/translations_indictrans2.jsonl
 """
 import importlib.util
 import json
-import traceback
+import sys
 from pathlib import Path
 
 import torch
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-MODEL = "ai4bharat/indictrans2-indic-en-1B"
-FALLBACK = "facebook/nllb-200-distilled-600M"
+MODELS = {
+    "indictrans2": "ai4bharat/indictrans2-indic-en-1B",
+    "nllb": "facebook/nllb-200-distilled-600M",
+}
 
 
 def load_indic_processor():
     """Import IndicTransToolkit's processor without running the package __init__.
 
-    The __init__ also imports collator.py, which breaks on new transformers versions.
+    The __init__ also imports collator.py, which breaks on some transformers versions.
     The processor itself does not use transformers.
     """
     pkg = importlib.util.find_spec("IndicTransToolkit")  # locates the package, does not run it
@@ -31,11 +37,12 @@ def load_indic_processor():
     return module.IndicProcessor
 
 
-def translate_indictrans(texts, batch_size=8):
+def translate_indictrans2(texts, batch_size=8):
+    name = MODELS["indictrans2"]
     ip = load_indic_processor()(inference=True)
-    tok = AutoTokenizer.from_pretrained(MODEL, trust_remote_code=True)
+    tok = AutoTokenizer.from_pretrained(name, trust_remote_code=True)
     model = AutoModelForSeq2SeqLM.from_pretrained(
-        MODEL, trust_remote_code=True, torch_dtype=torch.float16
+        name, trust_remote_code=True, torch_dtype=torch.float16
     ).to("cuda").eval()
 
     out = []
@@ -53,8 +60,10 @@ def translate_indictrans(texts, batch_size=8):
 
 
 def translate_nllb(texts, batch_size=8):
-    tok = AutoTokenizer.from_pretrained(FALLBACK, src_lang="tam_Taml")
-    model = AutoModelForSeq2SeqLM.from_pretrained(FALLBACK, torch_dtype=torch.float16).to("cuda").eval()
+    name = MODELS["nllb"]
+    tok = AutoTokenizer.from_pretrained(name, src_lang="tam_Taml")
+    model = AutoModelForSeq2SeqLM.from_pretrained(name, torch_dtype=torch.float16).to("cuda").eval()
+
     out = []
     for i in range(0, len(texts), batch_size):
         enc = tok(texts[i:i + batch_size], padding=True, return_tensors="pt").to("cuda")
@@ -62,36 +71,36 @@ def translate_nllb(texts, batch_size=8):
             gen = model.generate(**enc, max_length=256, num_beams=5,
                                  forced_bos_token_id=tok.convert_tokens_to_ids("eng_Latn"))
         out += tok.batch_decode(gen, skip_special_tokens=True)
+
     del model
     torch.cuda.empty_cache()
     return out
 
 
-def translate(texts):
-    """Returns (translations, model name). Falls back to NLLB, loudly, if IndicTrans2 fails."""
-    try:
-        return translate_indictrans(texts), MODEL
-    except Exception:
-        traceback.print_exc()
-        print(f"\n*** IndicTrans2 failed (error above). Falling back to {FALLBACK}: note this in the README. ***\n")
-        torch.cuda.empty_cache()
-        return translate_nllb(texts), FALLBACK
+def save_translations(reports, path, which):
+    """Translate every Tamil report with model `which` and save to `path`. Skips if `path` exists."""
+    path = Path(path)
+    if path.exists():
+        print(f"{path} exists, not translating again")
+        return
+    ta = [r for r in reports if r["lang"] == "ta"]
+    fn = {"indictrans2": translate_indictrans2, "nllb": translate_nllb}[which]
+    en = fn([r["text"] for r in ta])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        for r, t in zip(ta, en):
+            row = {"id": r["id"], "ta": r["text"], "en": t, "model": MODELS[which]}
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"saved {len(en)} translations to {path}")
 
 
 def english_reports(reports, path):
-    """Version A's reports: Tamil text replaced by its English translation.
-
-    Translates only if `path` does not exist yet; otherwise reads it back.
-    """
-    path = Path(path)
-    if not path.exists():
-        ta = [r for r in reports if r["lang"] == "ta"]
-        en, model = translate([r["text"] for r in ta])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as f:
-            for r, t in zip(ta, en):
-                f.write(json.dumps({"id": r["id"], "ta": r["text"], "en": t, "model": model}, ensure_ascii=False) + "\n")
-
+    """Version A's reports: Tamil text replaced by the English in the translations file."""
     with open(path, encoding="utf-8") as f:
         en = {row["id"]: row["en"] for row in map(json.loads, f)}
     return [{**r, "text": en.get(r["id"], r["text"])} for r in reports]
+
+
+if __name__ == "__main__":
+    from src.data import load_reports
+    save_translations(load_reports(), sys.argv[2], sys.argv[1])

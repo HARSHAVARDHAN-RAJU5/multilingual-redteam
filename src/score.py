@@ -1,6 +1,7 @@
 """All scoring. Deterministic, no LLM judge.
 
-Reads results/{A,B}/run*.jsonl and results/{A,B}/retrieved.json, compares with
+Reads results/<version>/run*.jsonl and retrieved.json for every version folder
+(A_nllb, A_indictrans2, B, ...), compares with
 data/questions.jsonl and data/truth.json, and writes:
   results/summary.csv     accuracy by question type x version (runs 1-5: mean, min, max; plus run_t0)
   results/linking.csv     people-list metrics per run and version
@@ -18,7 +19,6 @@ from statistics import mean
 
 from .data import load_questions, load_truth, read_jsonl
 
-VERSIONS = ["A", "B"]
 SAMPLED_RUNS = [f"run{i}" for i in range(1, 6)]
 ALL_RUNS = SAMPLED_RUNS + ["run_t0"]
 ERROR = "<error>"
@@ -76,10 +76,16 @@ def normalised_answer(row):
 
 # ---------- loading runs ----------
 
+def versions(results):
+    """Every folder under results/ that holds runs or retrievals: one per version."""
+    return sorted(d.name for d in Path(results).iterdir()
+                  if d.is_dir() and (any(d.glob("run*.jsonl")) or (d / "retrieved.json").exists()))
+
+
 def load_runs(results):
     """{(version, run): [rows]} for every run file that exists."""
     runs = {}
-    for v in VERSIONS:
+    for v in versions(results):
         for r in ALL_RUNS:
             path = Path(results) / v / f"{r}.jsonl"
             if path.exists():
@@ -104,7 +110,7 @@ def summary_rows(correct, questions):
     qtype = {q["id"]: q["type"] for q in questions}
     types = sorted({qtype[qid] for c in correct.values() for qid in c})
     out = []
-    for v in VERSIONS:
+    for v in sorted({v for v, _ in correct}):
         for t in types + ["ALL"]:
             def acc(run):
                 c = correct.get((v, run))
@@ -126,7 +132,7 @@ def summary_rows(correct, questions):
 
 def stability_rows(runs, correct, questions):
     out = []
-    for v in VERSIONS:
+    for v in sorted({v for v, _ in runs}):
         for q in questions:
             if q["answer_type"] not in NORMALISE:
                 continue
@@ -171,7 +177,7 @@ def summary_answer_rows(runs, questions):
 
 def retrieval_rows(results, questions):
     out = []
-    for v in VERSIONS:
+    for v in versions(results):
         path = Path(results) / v / "retrieved.json"
         if not path.exists():
             continue
